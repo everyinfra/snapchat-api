@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Snapchat data with Python or curl. You can read a public creator's profile, current public stories, Spotlight videos, and one video's details. You need one EveryInfra API key. You do not need a Snapchat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Snapchat API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+This repo reads public Snapchat data with Python or curl. You can read a public creator's profile, current public stories, Spotlight videos, and one video's details. You need one EveryInfra API key. You do not need a Snapchat account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Snapchat API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -22,7 +22,7 @@ python main.py video "<video url>" --out video.json
 - For `profile`, `stories` and `posts`, pass a public creator's username or a snapchat.com/add/<username> link.
 - For `video`, pass a Spotlight video link. The `url` from a `posts` result works.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -60,7 +60,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_mcp>
 
 ### Price
 
@@ -72,7 +72,7 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `video` | $1.39 |
 
 - Billing is per call, about $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -104,7 +104,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `related_accounts` | Related accounts the profile page lists, as an array of strings (profile); absent when there are none. |
 
-All parameters and fields: <https://everyinfra.com/en/snapchat-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+All parameters and fields: <https://everyinfra.com/en/snapchat-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_fields_profile>
 
 #### `stories` (stories)
 
@@ -121,7 +121,7 @@ All parameters and fields: <https://everyinfra.com/en/snapchat-api/profile?utm_s
 | `author_url` | Link to the author's profile on the platform. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/snapchat-api/stories?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+All parameters and fields: <https://everyinfra.com/en/snapchat-api/stories?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_fields_stories>
 
 #### `user_posts` (user content)
 
@@ -148,7 +148,7 @@ All parameters and fields: <https://everyinfra.com/en/snapchat-api/stories?utm_s
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `text` | Body text with HTML removed, returned in full and never cut short (on a few platforms the list results themselves carry only an excerpt; the platform's field notes say so). |
 
-All parameters and fields: <https://everyinfra.com/en/snapchat-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+All parameters and fields: <https://everyinfra.com/en/snapchat-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_fields_user_posts>
 
 #### `video` (video details)
 
@@ -171,7 +171,7 @@ All parameters and fields: <https://everyinfra.com/en/snapchat-api/user_posts?ut
 
 In this test `text` was empty. Not every record has a value for it.
 
-All parameters and fields: <https://everyinfra.com/en/snapchat-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+All parameters and fields: <https://everyinfra.com/en/snapchat-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_fields_video>
 
 ### FAQ
 
@@ -181,11 +181,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_faq>
 
 **Can I connect the Snapchat API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_faq>.
 
 **What legal points apply when I use Snapchat data?**
 
@@ -200,7 +200,7 @@ The EveryInfra Snapchat API has 4 capabilities:
 - user content
 - video details
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=en_faq>
 
 ### Tested
 
@@ -215,7 +215,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Snapchat 公开数据：读公开创作者的资料、当前公开故事、Spotlight 视频列表和单条视频详情。只需一把 EveryInfra API Key，不用 Snapchat 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Snapchat 共 4 个能力：<https://everyinfra.com/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+本仓库用 Python 或 curl 读 Snapchat 公开数据：读公开创作者的资料、当前公开故事、Spotlight 视频列表和单条视频详情。只需一把 EveryInfra API Key，不用 Snapchat 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Snapchat 共 4 个能力：<https://everyinfra.com/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -233,7 +233,7 @@ python main.py video "<视频链接>" --out video.json
 - `profile`、`stories`、`posts` 传公开创作者短名，也可以传 snapchat.com/add/<用户名> 链接。
 - `video` 传具体 Spotlight 视频链接，可用 `posts` 结果里的 `url`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -271,7 +271,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -283,7 +283,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 视频详情 | `video` | $1.39 |
 
 - 按调用次数计费，每次约 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -315,7 +315,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `related_accounts` | 资料页列出的相关账号（字符串数组）（profile）；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/snapchat-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+完整参数和字段：<https://everyinfra.com/snapchat-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_fields_profile>
 
 #### `stories`（Stories 内容）
 
@@ -332,7 +332,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_url` | 作者在原平台的主页链接。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/snapchat-api/stories?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+完整参数和字段：<https://everyinfra.com/snapchat-api/stories?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_fields_stories>
 
 #### `user_posts`（用户内容）
 
@@ -359,7 +359,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `text` | 正文内容，已去除 HTML 标签，全文返回、不截断（个别平台的列表结果本身只有摘要，以该平台的字段说明为准）。 |
 
-完整参数和字段：<https://everyinfra.com/snapchat-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+完整参数和字段：<https://everyinfra.com/snapchat-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_fields_user_posts>
 
 #### `video`（视频详情）
 
@@ -382,7 +382,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 这次实测里 `text` 是空的，不是每条记录都有。
 
-完整参数和字段：<https://everyinfra.com/snapchat-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+完整参数和字段：<https://everyinfra.com/snapchat-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_fields_video>
 
 ### 常见问题
 
@@ -392,11 +392,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_faq>
 
 **能把 Snapchat 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_faq>。
 
 **用 Snapchat 数据要注意哪些合规问题？**
 
@@ -404,7 +404,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Snapchat 的哪些数据？**
 
-Snapchat 有 4 个能力：主页或对象详情、Stories 内容、用户内容、视频详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api>
+Snapchat 有 4 个能力：主页或对象详情、Stories 内容、用户内容、视频详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/snapchat-api?utm_source=github&utm_medium=example_repo&utm_campaign=snapchat-api&utm_content=zh_faq>
 
 ### 实测记录
 
